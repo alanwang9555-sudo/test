@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: hungriest-chicken-db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: hungriest-chicken
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - hungriest-network
+
+  backend:
+    build:
+      context: ./backend
+    container_name: hungriest-chicken-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/hungriest-chicken
+      - PORT=5000
+      - NODE_ENV=development
+    depends_on:
+      - mongodb
+    networks:
+      - hungriest-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  hungriest-network:
+    driver: bridge

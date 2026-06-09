@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: hungriest-chicken-db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: hungriest-chicken
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - hungriest-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  hungriest-network:
+    driver: bridge
